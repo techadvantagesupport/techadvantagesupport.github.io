@@ -9,13 +9,13 @@ lang: fr
 # Politique de confidentialité BudgeTrak
 
 **Date d'entrée en vigueur :** 11 avril 2026
-**Dernière mise à jour :** 20 mai 2026
+**Dernière mise à jour :** 3 novembre 2026
 
 > **Remarque :** Ceci est une traduction française de courtoisie. En cas de divergence entre les versions, la [version originale en anglais](/privacy) prévaut.
 
 ## Résumé en langage clair
 
-BudgeTrak est une application de budget personnel. Vos données financières résident sur votre appareil. Si vous choisissez d'activer la fonction SYNC pour partager votre budget entre plusieurs appareils de votre foyer, ces données sont chiffrées de bout en bout avant de quitter votre appareil — ni nous ni aucun fournisseur de cloud ne pouvons lire vos transactions, vos soldes ou les noms des commerçants. Si vous optez pour l'assistant de Chat d'aide intégré à l'application, le texte que vous y saisissez est envoyé à notre fournisseur de service d'IA pour générer des réponses et est stocké **de façon anonyme** sur nos serveurs pendant 7 jours au maximum à des fins de contrôle qualité (sans être lié à votre identité). Vos données financières ne sont jamais partagées avec des annonceurs ni utilisées pour vous profiler. Le niveau gratuit est financé par des publicités de Google AdMob, qui utilise l'identifiant publicitaire de votre appareil pour afficher des publicités personnalisées (réinitialisable dans les paramètres de votre appareil ; les publicités sont entièrement supprimées si vous passez à un niveau payant ou vous abonnez). La politique complète ci-dessous explique exactement ce qui est collecté, où cela va et comment le supprimer.
+BudgeTrak est une application de budget personnel. Vos données financières résident sur votre appareil. Si vous choisissez d'activer la fonction SYNC pour partager votre budget entre plusieurs appareils de votre foyer, ces données sont chiffrées de bout en bout avant de quitter votre appareil — ni nous ni aucun fournisseur de cloud ne pouvons lire vos transactions, vos soldes ou les noms des commerçants. Si vous optez pour l'assistant de Chat d'aide intégré à l'application, le texte que vous y saisissez est envoyé à notre fournisseur de service d'IA pour générer des réponses et est stocké **de façon anonyme** sur nos serveurs pendant 7 jours au maximum à des fins de contrôle qualité (sans être lié à votre identité). Vos données financières ne sont jamais partagées avec des annonceurs ni utilisées pour vous profiler. Le niveau gratuit est financé par des publicités de Google AdMob, qui utilise l'identifiant publicitaire de votre appareil pour afficher des publicités personnalisées et reçoit votre adresse IP, qui peut servir à estimer votre position approximative (l'identifiant est réinitialisable dans les paramètres de votre appareil ; les publicités sont entièrement supprimées si vous passez à un niveau payant ou vous abonnez). La politique complète ci-dessous explique exactement ce qui est collecté, où cela va et comment le supprimer.
 
 ## Qui nous sommes
 
@@ -93,14 +93,14 @@ Si vous passez à un niveau payant ou que vous vous abonnez à BudgeTrak Premium
 
 ### Publicité (niveau gratuit uniquement)
 
-Le niveau gratuit de BudgeTrak affiche des publicités natives diffusées via un réseau publicitaire. Le réseau peut collecter un identifiant publicitaire Android limité et des informations de base sur l'appareil pour diffuser des publicités. Vous pouvez réinitialiser ou limiter votre **identifiant publicitaire Android** dans les paramètres de votre appareil à tout moment. Si vous passez à un niveau payant ou que vous vous abonnez à Premium, les publicités sont entièrement supprimées.
+Le niveau gratuit de BudgeTrak affiche des publicités natives diffusées via un réseau publicitaire. Le réseau peut collecter un identifiant publicitaire Android limité et des informations de base sur l'appareil pour diffuser des publicités. Le réseau reçoit également automatiquement l'adresse IP de votre appareil, qui peut servir à estimer votre position approximative, à des fins de publicité, d'analyse et de prévention de la fraude. BudgeTrak ne demande pas l'autorisation de localisation et ne lit ni le GPS ni les autres services de localisation de votre appareil. Vous pouvez réinitialiser ou limiter votre **identifiant publicitaire Android** dans les paramètres de votre appareil à tout moment. Si vous passez à un niveau payant ou que vous vous abonnez à Premium, les publicités sont entièrement supprimées.
 
 ### Ce que nous ne collectons **pas**
 
 Nous tenons à être précis sur ce point. BudgeTrak **ne collecte pas** :
 
 - Votre nom, votre adresse e-mail, votre numéro de téléphone ni aucune autre information personnelle directement identifiante.
-- Votre emplacement physique, vos coordonnées GPS ou votre adresse IP (au-delà de ce que les services de la plateforme reçoivent automatiquement pour le routage).
+- Votre emplacement physique ou vos coordonnées GPS, ni votre adresse IP au-delà de ce que les prestataires de services reçoivent automatiquement lorsque votre appareil se connecte à eux. Dans le niveau gratuit, le réseau publicitaire peut utiliser votre adresse IP pour estimer votre position approximative, comme décrit ci-dessus.
 - Vos contacts, votre calendrier, votre photothèque (autres que les photos de reçus que vous joignez explicitement), votre historique d'appels ou votre historique de navigation. BudgeTrak ne demande jamais l'autorisation de lire votre boîte de réception SMS. Si vous activez le Moniteur de notifications et sélectionnez votre application de messagerie ainsi que des expéditeurs précis, il ne lit que les notifications publiées par les messages de ces expéditeurs — voir Moniteur de notifications ci-dessus.
 - Les identifiants de votre compte bancaire, vos numéros d'acheminement ou vos informations de connexion à un quelconque établissement financier.
 - Toute donnée de santé, de forme physique ou biométrique.
@@ -147,7 +147,7 @@ BudgeTrak s'appuie sur les sous-traitants tiers suivants. Chacun dispose de sa p
 | Analytique d'utilisation | Google Firebase Analytics | Événements d'utilisation anonymes (précision OCR + battement quotidien) | Comptes et valeurs booléennes uniquement — aucun contenu de transaction, aucune localisation |
 | Traitement par IA (fonctions facultatives uniquement) | Google Gemini | Lecture de reçus ; catégorisation des transactions CSV ; assistant Chat d'aide | Contenu de l'image du reçu ; commerçant et montant des transactions bancaires importées ; le texte que vous saisissez dans le Chat d'aide ainsi qu'un extrait pertinent de la documentation d'aide de l'application |
 | Achats intégrés et abonnements | Google Play Billing | Abonnements et achats uniques | Informations de paiement (gérées entièrement par Google Play) |
-| Publicité (niveau gratuit uniquement) | Google AdMob | Publicité native | Identifiant publicitaire, informations de base sur l'appareil |
+| Publicité (niveau gratuit uniquement) | Google AdMob | Publicité native | Identifiant publicitaire, informations de base sur l'appareil, adresse IP (peut servir à estimer la position approximative) |
 
 Vous pouvez consulter les pratiques de confidentialité de ces fournisseurs à l'adresse [https://policies.google.com/privacy](https://policies.google.com/privacy).
 

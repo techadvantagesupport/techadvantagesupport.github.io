@@ -8,11 +8,11 @@ title: BudgeTrak Privacy Policy
 # BudgeTrak Privacy Policy
 
 **Effective date:** April 11, 2026
-**Last updated:** May 20, 2026
+**Last updated:** November 3, 2026
 
 ## Plain-English Summary
 
-BudgeTrak is a personal budgeting app. Your financial data lives on your device. If you choose to enable the SYNC feature to share your budget across multiple devices in your household, that data is end-to-end encrypted before it leaves your device — neither we nor any cloud provider can read your transactions, balances, or merchant names. If you opt in to the in-app Help Chat assistant, the text you type into it is sent to our AI service provider to generate answers and is stored **anonymously** on our servers for up to 7 days for quality review (not linked to your identity). Your financial data is never shared with advertisers or used to profile you. The free tier is supported by ads from Google AdMob, which uses your device's advertising ID to show personalized ads (resettable in your device settings; ads removed entirely if you upgrade or subscribe). The full policy below explains exactly what is collected, where it goes, and how to delete it.
+BudgeTrak is a personal budgeting app. Your financial data lives on your device. If you choose to enable the SYNC feature to share your budget across multiple devices in your household, that data is end-to-end encrypted before it leaves your device — neither we nor any cloud provider can read your transactions, balances, or merchant names. If you opt in to the in-app Help Chat assistant, the text you type into it is sent to our AI service provider to generate answers and is stored **anonymously** on our servers for up to 7 days for quality review (not linked to your identity). Your financial data is never shared with advertisers or used to profile you. The free tier is supported by ads from Google AdMob, which uses your device's advertising ID to show personalized ads and receives your IP address, which may be used to estimate your general location (the advertising ID is resettable in your device settings; ads removed entirely if you upgrade or subscribe). The full policy below explains exactly what is collected, where it goes, and how to delete it.
 
 ## Who We Are
 
@@ -90,14 +90,14 @@ If you upgrade to a paid tier or subscribe to BudgeTrak Premium, the purchase is
 
 ### Advertising (Free Tier Only)
 
-The free tier of BudgeTrak displays native ads served through an advertising network. The network may collect a limited Android advertising identifier and basic device information to serve ads. You can reset or limit your **Android advertising identifier** in your device settings at any time. If you upgrade to a paid tier or subscribe to Premium, ads are removed entirely.
+The free tier of BudgeTrak displays native ads served through an advertising network. The network may collect a limited Android advertising identifier and basic device information to serve ads. The network also automatically receives your device's IP address, which may be used to estimate your general location, for advertising, analytics, and fraud prevention. BudgeTrak does not request location permission and does not read your device's GPS or other location services. You can reset or limit your **Android advertising identifier** in your device settings at any time. If you upgrade to a paid tier or subscribe to Premium, ads are removed entirely.
 
 ### What We Do **Not** Collect
 
 We want to be specific about this. BudgeTrak does **not** collect:
 
 - Your name, email address, phone number, or any other directly identifying personal information.
-- Your physical location, GPS coordinates, or IP address (beyond what the platform services receive automatically for routing).
+- Your physical location or GPS coordinates, or your IP address beyond what service providers receive automatically when your device connects to them. In the free tier, the advertising network may use your IP address to estimate your general location, as described above.
 - Your contacts, calendar, photos library (other than receipt photos you explicitly attach), call history, or browsing history. BudgeTrak never requests permission to read your SMS inbox. If you turn on the Notification Monitor and select your messaging app together with specific senders, it reads only the notifications those senders' messages post — see Notification Monitoring above.
 - Your bank account credentials, routing numbers, or login details for any financial institution.
 - Any health, fitness, or biometric data.
@@ -144,7 +144,7 @@ BudgeTrak relies on the following third-party processors. Each has its own priva
 | Usage analytics | Google Firebase Analytics | Anonymous usage events (OCR accuracy + daily heartbeat) | Counts and booleans only — no transaction content, no location |
 | AI processing (opt-in features only) | Google Gemini | Receipt reading; CSV transaction categorization; Help Chat assistant | Receipt image contents; merchant and amount of imported bank transactions; the text you type into Help Chat plus a relevant excerpt of the app's help documentation |
 | In-app purchases and subscriptions | Google Play Billing | Subscription and one-time purchases | Payment info (handled entirely by Google Play) |
-| Advertising (free tier only) | Google AdMob | Native advertising | Advertising ID, basic device info |
+| Advertising (free tier only) | Google AdMob | Native advertising | Advertising ID, basic device info, IP address (may be used to estimate general location) |
 
 You can review the privacy practices of these providers at [https://policies.google.com/privacy](https://policies.google.com/privacy).
 
