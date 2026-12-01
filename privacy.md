@@ -8,7 +8,7 @@ title: BudgeTrak Privacy Policy
 # BudgeTrak Privacy Policy
 
 **Effective date:** April 11, 2026
-**Last updated:** November 3, 2026
+**Last updated:** November 30, 2026
 
 ## Plain-English Summary
 
@@ -32,7 +32,7 @@ When you use BudgeTrak, the following information is stored on your device in th
 - **Receipt photos** you choose to attach to a transaction (optional).
 - **Auto-backup files** stored in a location on your device that you choose.
 
-This data never leaves your device unless you explicitly enable a feature that sends it elsewhere (described below). If you uninstall BudgeTrak, all on-device data is deleted by Android automatically.
+This data never leaves your device unless you explicitly enable a feature that sends it elsewhere (described below). If you uninstall BudgeTrak, all on-device data is deleted automatically by your device's operating system.
 
 ### Cloud Sync Data (Only If You Opt In)
 
@@ -40,11 +40,12 @@ BudgeTrak includes an optional feature called **SYNC** that lets you share a sin
 
 If you enable SYNC, the following happens:
 
-- An encryption key is generated on your device when you create a group, or shared securely via a 6-character pairing code when you join one.
+- An encryption key is generated on your device when you create a group, or shared securely via a 12-character pairing code when you join one.
 - Your transactions, income sources, recurring expenses, savings goals, amortization entries, app settings, and receipt photos are encrypted **on your device** using ChaCha20-Poly1305 encryption with that key.
-- Only the encrypted data is uploaded to our cloud infrastructure provider for relay to other devices in your group.
-- The encryption key never leaves your devices. Our cloud infrastructure provider, our servers, and any third party with access to the cloud storage **cannot** decrypt your financial data — they can only see encrypted blobs.
+- Your financial data is uploaded to our cloud infrastructure provider only in encrypted form, for relay to other devices in your group.
+- The encryption key never leaves your devices. Our cloud infrastructure provider, our servers, and any third party with access to the cloud storage **cannot** read your financial data — they see only the encrypted data plus the technical details needed to relay it, such as group and device identifiers and timestamps.
 - Each linked device decrypts the data locally using the shared key.
+- Each device also stores a **push token** in your group's device record. A push token is a random address that Google's (Android) or Apple's (iPhone) push service assigns to the app on your device; we use it only to send your other SYNC devices a silent "new data is available" message so that changes arrive quickly. It identifies the app installation, not you, and is deleted together with the group.
 
 When you leave a SYNC group or dissolve it, your local data is preserved on your device but the cloud copy is deleted (with a 90-day cleanup window for orphan data).
 
@@ -82,15 +83,15 @@ If you disable diagnostic reporting, none of the above is collected — the dail
 
 ### Authentication and Anti-Abuse
 
-BudgeTrak signs you in to our backend using **anonymous authentication** (no email or password required) only when you first use a feature that needs it: **SYNC** (joining or creating a household sync group), **Help Chat** (sending a message to the AI assistant), **AI Receipt Scanning**, **AI CSV Categorization**, or completing a **paid purchase or subscription**. Until you use one of those features, your device has no backend user ID — the app runs entirely on-device with no authenticated session. The first time you do use one, a random anonymous token is generated, persists for the life of that install, and is used only to satisfy our server's authentication requirement on the corresponding feature. Your device is also verified using the Android platform's app-integrity attestation to prevent unauthorized clients from accessing the cloud relay. Neither of these systems collects personal information about you.
+BudgeTrak signs you in to our backend using **anonymous authentication** (no email or password required) only when you first use a feature that needs it: **SYNC** (joining or creating a household sync group), **Help Chat** (sending a message to the AI assistant), **AI Receipt Scanning**, **AI CSV Categorization**, or completing a **paid purchase or subscription**. Until you use one of those features, your device has no backend user ID — the app runs entirely on-device with no authenticated session. The first time you do use one, a random anonymous token is generated, persists for the life of that install, and is used only to satisfy our server's authentication requirement on the corresponding feature. Your device is also verified using your platform's app-integrity attestation (Google Play Integrity on Android; Apple App Attest or DeviceCheck on iPhone) to prevent unauthorized clients from accessing the cloud relay. Neither of these systems collects personal information about you.
 
 ### Subscription and Purchase Data
 
-If you upgrade to a paid tier or subscribe to BudgeTrak Premium, the purchase is processed entirely by **Google Play Billing** (the standard Android in-app purchase system). We do not see your payment method, credit card number, or billing address — Google Play handles all of that. We only receive a confirmation that your purchase is valid, used to unlock the corresponding features in the app.
+If you upgrade to a paid tier or subscribe to BudgeTrak Premium, the purchase is processed entirely by **Google Play Billing** on Android (the standard Android in-app purchase system) or by the **Apple App Store** (StoreKit) on iPhone. We do not see your payment method, credit card number, or billing address — Google or Apple handles all of that. We only receive a confirmation that your purchase is valid, used to unlock the corresponding features in the app.
 
 ### Advertising (Free Tier Only)
 
-The free tier of BudgeTrak displays native ads served through an advertising network. The network may collect a limited Android advertising identifier and basic device information to serve ads. The network also automatically receives your device's IP address, which may be used to estimate your general location, for advertising, analytics, and fraud prevention. BudgeTrak does not request location permission and does not read your device's GPS or other location services. You can reset or limit your **Android advertising identifier** in your device settings at any time. If you upgrade to a paid tier or subscribe to Premium, ads are removed entirely.
+The free tier of BudgeTrak displays native ads served through an advertising network. The network may collect a limited advertising identifier (the Android advertising ID or, on iPhone, Apple's advertising identifier, which is shared only if you allow tracking when asked) and basic device information to serve ads. The network also automatically receives your device's IP address, which may be used to estimate your general location, for advertising, analytics, and fraud prevention. BudgeTrak does not request location permission and does not read your device's GPS or other location services. You can reset or limit your **advertising identifier** in your device settings at any time (on iPhone, you can also decline or turn off Allow Tracking for BudgeTrak). If you upgrade to a paid tier or subscribe to Premium, ads are removed entirely.
 
 ### What We Do **Not** Collect
 
@@ -121,11 +122,11 @@ We do **not**:
 ## How We Protect Your Information
 
 - **End-to-end encryption** for all SYNC data using ChaCha20-Poly1305, with the encryption key generated and stored only on your devices.
-- **Encrypted at rest** in cloud storage — even our cloud infrastructure provider only ever sees ciphertext.
+- **Encrypted at rest** in cloud storage — even our cloud infrastructure provider cannot read your encrypted financial data.
 - **Encrypted in transit** using HTTPS / TLS for all network communication.
 - **App-integrity verification** to block unauthorized clients from accessing the SYNC backend.
 - **Password-encrypted backups** using PBKDF2-SHA256 key derivation — every backup is encrypted with a password you provide; without it, the backup cannot be decrypted.
-- **No server-side decryption capability** — by design, we cannot read your data even if we wanted to or were compelled to.
+- **No server-side ability to read your financial data** — by design, we cannot read your financial data even if we wanted to or were compelled to.
 
 No system is perfectly secure, but we follow industry best practices and have designed BudgeTrak to minimize what we ever have access to.
 
@@ -135,15 +136,16 @@ BudgeTrak relies on the following third-party processors. Each has its own priva
 
 | Service | Provider | Purpose | What it sees |
 |---|---|---|---|
-| Encrypted SYNC data relay | Google Firebase Firestore | Cloud database for encrypted blobs | Encrypted blobs only |
+| Encrypted SYNC data relay | Google Firebase Firestore | Cloud database for encrypted data | Encrypted financial data, plus technical details such as group and device IDs and timestamps |
 | Encrypted receipt photo storage (SYNC) | Google Firebase Cloud Storage | Cloud object storage for encrypted images | Encrypted blobs only |
 | Device presence tracking | Google Firebase Realtime Database | Online/offline indicators for SYNC | Anonymous device IDs |
+| Push messaging | Google Firebase Cloud Messaging (with Apple Push Notification service on iPhone) | Wakes your other SYNC devices when data changes | Device push token |
 | Backend authentication | Google Firebase Authentication | Anonymous sign-in triggered only by first use of SYNC, Help Chat, AI features, or a paid purchase | Anonymous user token |
-| Anti-abuse verification | Google Firebase App Check + Play Integrity | Blocks unauthorized clients | Platform attestation |
+| Anti-abuse verification | Google Firebase App Check + Play Integrity (Android) / Apple App Attest or DeviceCheck (iPhone) | Blocks unauthorized clients | Platform attestation |
 | Crash reporting | Google Firebase Crashlytics | Crash diagnostics | Crash data, no financial data |
 | Usage analytics | Google Firebase Analytics | Anonymous usage events (OCR accuracy + daily heartbeat) | Counts and booleans only — no transaction content, no location |
 | AI processing (opt-in features only) | Google Gemini | Receipt reading; CSV transaction categorization; Help Chat assistant | Receipt image contents; merchant and amount of imported bank transactions; the text you type into Help Chat plus a relevant excerpt of the app's help documentation |
-| In-app purchases and subscriptions | Google Play Billing | Subscription and one-time purchases | Payment info (handled entirely by Google Play) |
+| In-app purchases and subscriptions | Google Play Billing (Android) / Apple App Store, StoreKit (iPhone) | Subscription and one-time purchases | Payment info (handled entirely by Google Play or Apple) |
 | Advertising (free tier only) | Google AdMob | Native advertising | Advertising ID, basic device info, IP address (may be used to estimate general location) |
 
 You can review the privacy practices of these providers at [https://policies.google.com/privacy](https://policies.google.com/privacy).
@@ -204,7 +206,7 @@ You have full control over your data in BudgeTrak.
 - **Export your data**: Use the Save feature on the Transactions screen to export your transactions in CSV, Excel, or PDF format. Backups via Settings include all your budget data in a single file.
 - **Disable crash reporting and usage telemetry**: Open **Settings → Privacy → Send crash reports and anonymous usage data** in BudgeTrak and uncheck the box. The change takes effect immediately — crash reporting and analytics are both told to stop collecting any data from your device, including the daily heartbeat and the OCR-accuracy events.
 - **Revoke Help Chat consent**: Open **Settings → Privacy → Allow Chatbot to transmit and store your messages…** in BudgeTrak and uncheck the box. No further messages from your device will be uploaded. Any anonymously stored transcripts already on our servers continue to be deleted automatically after the 7-day retention period described above; because they are stored without your identity, we cannot delete a specific user's past transcripts on request.
-- **Limit ad tracking**: Reset or limit your Android advertising identifier in your device settings under Privacy → Ads.
+- **Limit ad tracking**: Reset or limit your advertising identifier in your device settings (Android: Privacy → Ads; iPhone: Settings → Privacy & Security → Tracking).
 
 If you want us to confirm what data we hold about you (note: in nearly all cases, the answer is "nothing personally identifying") or have any other privacy request, contact us at **support@techadvantageapps.com**.
 
@@ -231,7 +233,7 @@ BudgeTrak deliberately does not associate your cloud data with your name, email 
 
 If you have lost access to your device or to a group whose admin you can no longer reach, the 90-day inactivity cleanup above is the deletion mechanism. Make sure you have a local backup of any data you would like to keep before that window expires.
 
-What deletion does **not** affect: anonymous crash records (retained by the crash reporting provider for 90 days per their standard policy regardless of in-app actions), and advertising identifiers (managed by Android at the device level — reset via your device settings).
+What deletion does **not** affect: anonymous crash records (retained by the crash reporting provider for 90 days per their standard policy regardless of in-app actions), and advertising identifiers (managed by Android or iOS at the device level — reset via your device settings).
 
 ## Data Retention
 

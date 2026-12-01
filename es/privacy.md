@@ -9,7 +9,7 @@ lang: es
 # Política de Privacidad de BudgeTrak
 
 **Fecha de entrada en vigor:** 11 de abril de 2026
-**Última actualización:** 3 de noviembre de 2026
+**Última actualización:** 30 de noviembre de 2026
 
 > **Nota:** Esta es una traducción de cortesía al español. En caso de discrepancia entre versiones, prevalece la [versión original en inglés](/privacy).
 
@@ -35,7 +35,7 @@ Cuando usa BudgeTrak, la siguiente información se almacena en su dispositivo de
 - **Fotos de recibos** que decida adjuntar a una transacción (opcional).
 - **Archivos de respaldo automático** guardados en una ubicación que usted elige en su dispositivo.
 
-Estos datos nunca salen de su dispositivo a menos que active explícitamente una función que los envíe a otro lugar (descritas a continuación). Si desinstala BudgeTrak, Android elimina automáticamente todos los datos del dispositivo.
+Estos datos nunca salen de su dispositivo a menos que active explícitamente una función que los envíe a otro lugar (descritas a continuación). Si desinstala BudgeTrak, el sistema operativo de su dispositivo elimina automáticamente todos los datos del dispositivo.
 
 ### Datos de Sincronización en la Nube (Solo si Usted Opta)
 
@@ -43,11 +43,12 @@ BudgeTrak incluye una función opcional llamada **SYNC** que le permite comparti
 
 Si activa SYNC, ocurre lo siguiente:
 
-- Se genera una clave de cifrado en su dispositivo cuando crea un grupo, o se comparte de manera segura mediante un código de emparejamiento de 6 caracteres cuando se une a uno.
+- Se genera una clave de cifrado en su dispositivo cuando crea un grupo, o se comparte de manera segura mediante un código de emparejamiento de 12 caracteres cuando se une a uno.
 - Sus transacciones, fuentes de ingreso, gastos recurrentes, metas de ahorro, entradas de amortización, configuración de la aplicación y fotos de recibos se cifran **en su dispositivo** usando cifrado ChaCha20-Poly1305 con esa clave.
-- Solo los datos cifrados se cargan a nuestro proveedor de infraestructura en la nube para retransmitirlos a otros dispositivos de su grupo.
-- La clave de cifrado nunca sale de sus dispositivos. Nuestro proveedor de infraestructura en la nube, nuestros servidores y cualquier tercero con acceso al almacenamiento en la nube **no pueden** descifrar sus datos financieros — solo pueden ver bloques cifrados.
+- Sus datos financieros se cargan a nuestro proveedor de infraestructura en la nube únicamente cifrados, para retransmitirlos a otros dispositivos de su grupo.
+- La clave de cifrado nunca sale de sus dispositivos. Nuestro proveedor de infraestructura en la nube, nuestros servidores y cualquier tercero con acceso al almacenamiento en la nube **no pueden** leer sus datos financieros — solo ven los datos cifrados y los detalles técnicos necesarios para retransmitirlos, como los identificadores de grupo y de dispositivo y las marcas de tiempo.
 - Cada dispositivo vinculado descifra los datos localmente usando la clave compartida.
+- Cada dispositivo guarda además un **token de notificaciones push** en el registro de dispositivos de su grupo. Un token push es una dirección aleatoria que el servicio de notificaciones push de Google (Android) o de Apple (iPhone) asigna a la app en su dispositivo; lo usamos únicamente para enviar a sus otros dispositivos SYNC un mensaje silencioso de "hay datos nuevos" y que los cambios lleguen con rapidez. Identifica la instalación de la app, no a usted, y se elimina junto con el grupo.
 
 Cuando abandona un grupo SYNC o lo disuelve, sus datos locales se conservan en su dispositivo, pero la copia en la nube se elimina (con una ventana de limpieza de 90 días para datos huérfanos).
 
@@ -85,15 +86,15 @@ Si desactiva los reportes de diagnóstico, nada de lo anterior se recopila — e
 
 ### Autenticación y Anti-abuso
 
-BudgeTrak lo inicia sesión en nuestro backend mediante **autenticación anónima** (no se requiere correo ni contraseña) solamente cuando usa por primera vez una función que la requiere: **SYNC** (unirse o crear un grupo de sincronización del hogar), **Chat de Ayuda** (enviar un mensaje al asistente de IA), **Lectura de Recibos con IA**, **Categorización CSV con IA**, o completar una **compra o suscripción pagada**. Hasta que use una de esas funciones, su dispositivo no tiene un ID de usuario del backend — la app se ejecuta totalmente en el dispositivo sin sesión autenticada. La primera vez que sí use alguna, se genera un token anónimo aleatorio, persiste durante la vida de esa instalación y se usa únicamente para satisfacer el requisito de autenticación de nuestro servidor en la función correspondiente. Su dispositivo también se verifica con la atestación de integridad de la plataforma Android para evitar que clientes no autorizados accedan al relevo en la nube. Ninguno de estos sistemas recopila información personal sobre usted.
+BudgeTrak lo inicia sesión en nuestro backend mediante **autenticación anónima** (no se requiere correo ni contraseña) solamente cuando usa por primera vez una función que la requiere: **SYNC** (unirse o crear un grupo de sincronización del hogar), **Chat de Ayuda** (enviar un mensaje al asistente de IA), **Lectura de Recibos con IA**, **Categorización CSV con IA**, o completar una **compra o suscripción pagada**. Hasta que use una de esas funciones, su dispositivo no tiene un ID de usuario del backend — la app se ejecuta totalmente en el dispositivo sin sesión autenticada. La primera vez que sí use alguna, se genera un token anónimo aleatorio, persiste durante la vida de esa instalación y se usa únicamente para satisfacer el requisito de autenticación de nuestro servidor en la función correspondiente. Su dispositivo también se verifica con la atestación de integridad de su plataforma (Google Play Integrity en Android; Apple App Attest o DeviceCheck en iPhone) para evitar que clientes no autorizados accedan al relevo en la nube. Ninguno de estos sistemas recopila información personal sobre usted.
 
 ### Datos de Suscripción y Compra
 
-Si actualiza a un nivel pagado o se suscribe a BudgeTrak Premium, **Google Play Billing** (el sistema estándar de compras dentro de la app en Android) procesa la compra en su totalidad. No vemos su método de pago, número de tarjeta de crédito ni dirección de facturación — Google Play se encarga de todo eso. Solo recibimos una confirmación de que su compra es válida, que se usa para desbloquear las funciones correspondientes en la aplicación.
+Si actualiza a un nivel pagado o se suscribe a BudgeTrak Premium, **Google Play Billing** en Android (el sistema estándar de compras dentro de la app) o la **App Store de Apple** (StoreKit) en iPhone procesa la compra en su totalidad. No vemos su método de pago, número de tarjeta de crédito ni dirección de facturación — Google o Apple se encarga de todo eso. Solo recibimos una confirmación de que su compra es válida, que se usa para desbloquear las funciones correspondientes en la aplicación.
 
 ### Publicidad (Solo en el Nivel Gratuito)
 
-El nivel gratuito de BudgeTrak muestra anuncios nativos servidos a través de una red publicitaria. La red puede recopilar un identificador limitado de publicidad de Android e información básica del dispositivo para mostrar anuncios. La red también recibe automáticamente la dirección IP de su dispositivo, que puede usarse para estimar su ubicación general, con fines de publicidad, analítica y prevención del fraude. BudgeTrak no solicita permiso de ubicación y no lee el GPS ni otros servicios de ubicación de su dispositivo. Puede restablecer o limitar su **identificador de publicidad de Android** en la configuración de su dispositivo en cualquier momento. Si actualiza a un nivel pagado o se suscribe a Premium, los anuncios se eliminan por completo.
+El nivel gratuito de BudgeTrak muestra anuncios nativos servidos a través de una red publicitaria. La red puede recopilar un identificador de publicidad limitado (el ID de publicidad de Android o, en iPhone, el identificador de publicidad de Apple, que solo se comparte si permite el seguimiento cuando se le pregunta) e información básica del dispositivo para mostrar anuncios. La red también recibe automáticamente la dirección IP de su dispositivo, que puede usarse para estimar su ubicación general, con fines de publicidad, analítica y prevención del fraude. BudgeTrak no solicita permiso de ubicación y no lee el GPS ni otros servicios de ubicación de su dispositivo. Puede restablecer o limitar su **identificador de publicidad** en la configuración de su dispositivo en cualquier momento (en iPhone, también puede rechazar o desactivar "Permitir seguimiento" para BudgeTrak). Si actualiza a un nivel pagado o se suscribe a Premium, los anuncios se eliminan por completo.
 
 ### Lo Que **No** Recopilamos
 
@@ -124,11 +125,11 @@ Usamos la información limitada que recopilamos exclusivamente para estos propó
 ## Cómo Protegemos su Información
 
 - **Cifrado de extremo a extremo** para todos los datos de SYNC usando ChaCha20-Poly1305, con la clave de cifrado generada y almacenada únicamente en sus dispositivos.
-- **Cifrado en reposo** en el almacenamiento en la nube — incluso nuestro proveedor de infraestructura en la nube solo ve texto cifrado.
+- **Cifrado en reposo** en el almacenamiento en la nube — incluso nuestro proveedor de infraestructura en la nube no puede leer sus datos financieros cifrados.
 - **Cifrado en tránsito** usando HTTPS / TLS para toda la comunicación de red.
 - **Verificación de integridad de la app** para bloquear el acceso de clientes no autorizados al backend de SYNC.
 - **Respaldos cifrados con contraseña** usando derivación de clave PBKDF2-SHA256 — cada respaldo se cifra con una contraseña que usted proporciona; sin ella, el respaldo no se puede descifrar.
-- **Sin capacidad de descifrado del lado del servidor** — por diseño, no podemos leer sus datos aun si quisiéramos o si fuéramos obligados a hacerlo.
+- **Sin capacidad del servidor para leer sus datos financieros** — por diseño, no podemos leer sus datos financieros aun si quisiéramos o si fuéramos obligados a hacerlo.
 
 Ningún sistema es perfectamente seguro, pero seguimos las mejores prácticas de la industria y hemos diseñado BudgeTrak para minimizar lo que llegamos a ver.
 
@@ -138,15 +139,16 @@ BudgeTrak depende de los siguientes terceros encargados del tratamiento. Cada un
 
 | Servicio | Proveedor | Propósito | Lo que ve |
 |---|---|---|---|
-| Relevo de datos cifrados de SYNC | Google Firebase Firestore | Base de datos en la nube para bloques cifrados | Solo bloques cifrados |
+| Relevo de datos cifrados de SYNC | Google Firebase Firestore | Base de datos en la nube para datos cifrados | Datos financieros cifrados, más detalles técnicos como identificadores de grupo y de dispositivo y marcas de tiempo |
 | Almacenamiento de fotos de recibos cifradas (SYNC) | Google Firebase Cloud Storage | Almacenamiento de objetos en la nube para imágenes cifradas | Solo bloques cifrados |
 | Presencia de dispositivos | Google Firebase Realtime Database | Indicadores en línea/desconectado para SYNC | IDs anónimos de dispositivo |
+| Notificaciones push | Google Firebase Cloud Messaging (con el servicio de notificaciones push de Apple en iPhone) | Despierta sus otros dispositivos SYNC cuando cambian los datos | Token push del dispositivo |
 | Autenticación del backend | Google Firebase Authentication | Inicio de sesión anónimo activado solo al primer uso de SYNC, Chat de Ayuda, funciones de IA o una compra pagada | Token de usuario anónimo |
-| Verificación anti-abuso | Google Firebase App Check + Play Integrity | Bloquea clientes no autorizados | Atestación de la plataforma |
+| Verificación anti-abuso | Google Firebase App Check + Play Integrity (Android) / Apple App Attest o DeviceCheck (iPhone) | Bloquea clientes no autorizados | Atestación de la plataforma |
 | Reporte de fallos | Google Firebase Crashlytics | Diagnóstico de fallos | Datos de fallos, sin datos financieros |
 | Analítica de uso | Google Firebase Analytics | Eventos anónimos de uso (precisión OCR + latido diario) | Solo conteos y valores booleanos — sin contenido de transacciones, sin ubicación |
 | Procesamiento de IA (solo funciones opcionales) | Google Gemini | Lectura de recibos; categorización CSV; asistente de Chat de Ayuda | Contenido de la imagen del recibo; comercio y monto de transacciones bancarias importadas; el texto que escribe en el Chat de Ayuda más un extracto relevante de la documentación de ayuda de la app |
-| Compras y suscripciones | Google Play Billing | Suscripciones y compras únicas | Información de pago (gestionada en su totalidad por Google Play) |
+| Compras y suscripciones | Google Play Billing (Android) / App Store de Apple, StoreKit (iPhone) | Suscripciones y compras únicas | Información de pago (gestionada en su totalidad por Google Play o Apple) |
 | Publicidad (solo nivel gratuito) | Google AdMob | Publicidad nativa | ID de publicidad, información básica del dispositivo, dirección IP (puede usarse para estimar la ubicación general) |
 
 Puede consultar las prácticas de privacidad de estos proveedores en [https://policies.google.com/privacy](https://policies.google.com/privacy).
@@ -207,7 +209,7 @@ Usted tiene control total sobre sus datos en BudgeTrak.
 - **Exportar sus datos**: Use la función Guardar en la pantalla de Transacciones para exportar sus transacciones en formato CSV, Excel o PDF. Los respaldos desde Configuración incluyen todos sus datos de presupuesto en un solo archivo.
 - **Desactivar reportes de fallos y telemetría de uso**: Abra **Configuración → Privacidad → Enviar reportes de fallos y datos de uso anónimos** en BudgeTrak y desmarque la casilla. El cambio entra en vigor inmediatamente — se les indica al servicio de reporte de fallos y al de analítica que dejen de recopilar datos de su dispositivo, incluyendo el latido diario y los eventos de precisión OCR.
 - **Revocar el consentimiento del Chat de Ayuda**: Abra **Ajustes → Privacidad → Permitir que el chatbot transmita y almacene sus mensajes…** en BudgeTrak y desmarque la casilla. No se subirán más mensajes desde su dispositivo. Cualquier transcripción anónima ya en nuestros servidores se seguirá eliminando automáticamente tras el período de retención de 7 días descrito arriba; como se almacenan sin su identidad, no podemos eliminar las transcripciones pasadas de un usuario específico bajo solicitud.
-- **Limitar el seguimiento de anuncios**: Restablezca o limite su identificador de publicidad de Android en la configuración de su dispositivo en Privacidad → Anuncios.
+- **Limitar el seguimiento de anuncios**: Restablezca o limite su identificador de publicidad en la configuración de su dispositivo (Android: Privacidad → Anuncios; iPhone: Ajustes → Privacidad y seguridad → Seguimiento).
 
 Si quiere que le confirmemos qué datos tenemos sobre usted (nota: en casi todos los casos, la respuesta es "nada que lo identifique personalmente") o tiene cualquier otra solicitud de privacidad, contáctenos en **support@techadvantageapps.com**.
 
@@ -234,7 +236,7 @@ BudgeTrak intencionalmente no asocia sus datos en la nube con su nombre, correo 
 
 Si perdió el acceso a su dispositivo o a un grupo cuyo administrador ya no puede contactar, la limpieza por inactividad de 90 días arriba descrita es el mecanismo de eliminación. Asegúrese de tener un respaldo local de los datos que quiera conservar antes de que esa ventana expire.
 
-Lo que la eliminación **no** afecta: los registros anónimos de reporte de fallos (retenidos por el proveedor del servicio durante 90 días según su política estándar, independientemente de las acciones dentro de la aplicación) y los identificadores de publicidad (gestionados por Android a nivel de dispositivo — restablézcalos desde la configuración de su dispositivo).
+Lo que la eliminación **no** afecta: los registros anónimos de reporte de fallos (retenidos por el proveedor del servicio durante 90 días según su política estándar, independientemente de las acciones dentro de la aplicación) y los identificadores de publicidad (gestionados por Android o iOS a nivel de dispositivo — restablézcalos desde la configuración de su dispositivo).
 
 ## Retención de Datos
 
