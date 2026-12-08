@@ -14,6 +14,8 @@ title: BudgeTrak Privacy Policy
 
 BudgeTrak is a personal budgeting app. Your financial data lives on your device. If you choose to enable the SYNC feature to share your budget across multiple devices in your household, that data is end-to-end encrypted before it leaves your device — neither we nor any cloud provider can read your transactions, balances, or merchant names. If you opt in to the in-app Help Chat assistant, the text you type into it is sent to our AI service provider to generate answers and is stored **anonymously** on our servers for up to 7 days for quality review (not linked to your identity). Your financial data is never shared with advertisers or used to profile you. The free tier is supported by ads from Google AdMob, which uses your device's advertising ID to show personalized ads and receives your IP address, which may be used to estimate your general location (the advertising ID is resettable in your device settings; ads removed entirely if you upgrade or subscribe). The full policy below explains exactly what is collected, where it goes, and how to delete it.
 
+Your use of BudgeTrak is also governed by our [Terms of Service](/terms).
+
 ## Who We Are
 
 BudgeTrak is published by **Tech Advantage LLC** ("we", "us", "our"). You can contact us at **support@techadvantageapps.com** for any privacy-related questions or requests.

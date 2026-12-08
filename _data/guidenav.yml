@@ -12,6 +12,7 @@ en:
   cta_btn: Get it on Google Play
   get_app: Get the app
   privacy: Privacy
+  terms: Terms
   contact: Contact
   privacy_url: /privacy
   home_url: /
@@ -28,6 +29,7 @@ es:
   cta_btn: Descárgala en Google Play
   get_app: Descargar
   privacy: Privacidad
+  terms: Términos
   contact: Contacto
   privacy_url: /es/privacy
   home_url: /es/
@@ -44,6 +46,7 @@ de:
   cta_btn: Bei Google Play herunterladen
   get_app: App holen
   privacy: Datenschutz
+  terms: Nutzungsbedingungen
   contact: Kontakt
   privacy_url: /de/privacy
   home_url: /de/
@@ -60,6 +63,7 @@ fr:
   cta_btn: Télécharger sur Google Play
   get_app: Télécharger
   privacy: Confidentialité
+  terms: Conditions
   contact: Contact
   privacy_url: /fr/privacy
   home_url: /fr/

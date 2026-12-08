@@ -17,6 +17,8 @@ lang: de
 
 BudgeTrak ist eine App für die persönliche Budgetplanung. Ihre Finanzdaten verbleiben auf Ihrem Gerät. Wenn Sie die SYNC-Funktion aktivieren, um Ihr Budget über mehrere Geräte in Ihrem Haushalt hinweg zu teilen, werden diese Daten Ende-zu-Ende-verschlüsselt, bevor sie Ihr Gerät verlassen — weder wir noch ein Cloud-Anbieter können Ihre Transaktionen, Salden oder Händlernamen lesen. Wenn Sie sich für den In-App-Hilfe-Chat-Assistenten entscheiden, wird der Text, den Sie eingeben, an unseren KI-Dienstleister gesendet, um Antworten zu generieren, und wird **anonym** für bis zu 7 Tage zur Qualitätsprüfung auf unseren Servern gespeichert (nicht mit Ihrer Identität verknüpft). Ihre Finanzdaten werden niemals mit Werbetreibenden geteilt oder zur Profilbildung über Sie verwendet. Die kostenlose Stufe wird durch Werbung von Google AdMob finanziert, das die Werbe-ID Ihres Geräts verwendet, um personalisierte Werbung anzuzeigen, und Ihre IP-Adresse erhält, die zur Schätzung Ihres ungefähren Standorts verwendet werden kann (die Werbe-ID ist in den Einstellungen Ihres Geräts zurücksetzbar; Werbung wird vollständig entfernt, wenn Sie ein Upgrade durchführen oder ein Abonnement abschließen). Die vollständige Erklärung unten beschreibt genau, was erhoben wird, wohin es geht und wie Sie es löschen können.
 
+Für die Nutzung von BudgeTrak gelten außerdem unsere [Nutzungsbedingungen](/terms) (auf Englisch verfügbar).
+
 ## Wer wir sind
 
 BudgeTrak wird von **Tech Advantage LLC** ("wir", "uns", "unser") herausgegeben. Sie können uns unter **support@techadvantageapps.com** für alle datenschutzbezogenen Fragen oder Anliegen kontaktieren.
